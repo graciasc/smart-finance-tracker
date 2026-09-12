@@ -15,9 +15,6 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-app.get("/api/test-error", (_req, _res, next) => {
-  next(new Error("This is a test error"));
-});
 
 app.use(errorMiddleware);
 

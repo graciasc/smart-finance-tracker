@@ -12,6 +12,10 @@ A personal finance app for accounts, income, expenses, and budgets. Early scaffo
 
 Optional [SimpleFIN Bridge](https://bridge.simplefin.org/) support could let users import their own balances and transactions through read-only access. This is a proposal only.
 
+## Proposals
+
+- [Client UI](proposals/client-ui.md) — daisyUI and React Router.
+
 ## Development
 
 Requires Node.js, npm, and MongoDB. Run in separate terminals:

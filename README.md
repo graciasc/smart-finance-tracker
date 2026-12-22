@@ -22,7 +22,6 @@ flowchart LR
     API --> Services[Finance services]
     Services --> Models[Mongoose models]
     Models --> Database[(MongoDB)]
-    SimpleFIN[SimpleFIN Bridge] -->|Read-only import| Services
 ```
 
 - `client/src/`: browser UI.
@@ -30,24 +29,17 @@ flowchart LR
 - `server/routes/`, `controllers/`, and `middleware/`: planned request handling, authentication, and validation.
 - `server/services/`, `models/`, and `utils/`: planned finance logic, stored data, and calculations.
 
-## SimpleFIN integration (planned)
+## Proposal: optional SimpleFIN import
 
-[SimpleFIN Bridge](https://bridge.simplefin.org/) lets users bring their own account balances and transactions into the tracker through read-only access. The app does not receive their bank login credentials.
+One idea is to support [SimpleFIN Bridge](https://bridge.simplefin.org/) so users could bring their own account balances and transactions into the tracker instead of entering everything manually. This is a proposal for discussion, not an implemented feature or a roadmap commitment.
 
-### Connection and import
+A possible approach:
 
-1. The user connects supported institutions in SimpleFIN Bridge and creates a Setup Token.
-2. The user submits that token to the tracker; the backend decodes it and makes a one-time POST to the claim URL.
-3. The backend securely stores the returned Access URL, which contains HTTP Basic Auth credentials.
-4. The backend requests the Access URL's `/accounts?version=2` endpoint and imports accounts, balances, and transactions. Repeated imports should update existing records using provider, account, and transaction IDs rather than create duplicates.
-5. The user can revoke access in SimpleFIN Bridge. The tracker should offer a disconnect action that stops imports and deletes its stored credentials.
+- Users connect their institutions in SimpleFIN Bridge and provide a one-time Setup Token.
+- The backend exchanges it for an Access URL and fetches read-only account and transaction data, without receiving bank login credentials.
+- Imports update existing records rather than create duplicates; users retain the ability to revoke access in SimpleFIN Bridge.
 
-### Security and sync
-
-- Keep tokens and Access URLs out of browser storage, logs, and source control; encrypt stored credentials and restrict access to the owning user.
-- Validate claim/access destinations: HTTPS, trusted providers, no private-network targets or unsafe redirects.
-- Plan daily updates, not real-time banking. Respect Bridge's guidance of 24 requests or fewer per day and date windows of at most 90 days; available history depends on the institution.
-- Show sanitized provider errors from `errlist`. Handle failed claims and revoked access (`403`), and prompt users to disable a token if its claim fails.
+If adopted, the integration would need secure server-side credential storage, validated HTTPS destinations, disconnect/error handling, and support for Bridge's daily-update and request limits.
 
 References: [Protocol](https://www.simplefin.org/protocol.html) · [Bridge developer guide](https://beta-bridge.simplefin.org/info/developers).
 

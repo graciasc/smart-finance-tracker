@@ -8,9 +8,9 @@ A personal finance app for accounts, income, expenses, and budgets. Early scaffo
 - API: Express.
 - Database: MongoDB and Mongoose.
 
-## SimpleFIN idea
+## Proposals
 
-Optional [SimpleFIN Bridge](https://bridge.simplefin.org/) support could let users import their own balances and transactions through read-only access. This is a proposal only.
+- [SimpleFIN imports](proposals/simplefin.md) — an idea for discussion.
 
 ## Development
 

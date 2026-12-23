@@ -4,7 +4,7 @@ A personal finance app for accounts, income, expenses, and budgets. Early scaffo
 
 ## Stack
 
-- Client: React and Vite.
+- Client: React, Vite, Tailwind CSS v4, and daisyUI (basic homepage POC).
 - API: Express.
 - Database: MongoDB and Mongoose.
 
@@ -14,7 +14,7 @@ Optional [SimpleFIN Bridge](https://bridge.simplefin.org/) support could let use
 
 ## Proposals
 
-- [Client UI](proposals/client-ui.md) — daisyUI and React Router.
+- [Client UI](proposals/client-ui.md) — daisyUI (POC homepage implemented in `client/`) and React Router (proposal).
 
 ## Development
 
